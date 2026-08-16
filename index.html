@@ -1,11 +1,619 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hola Mundo</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Banny Solano</title>
+<meta name="description" content="Portafolio profesional de Banny Solano, Program Manager especializado en programas SAP HCM y SAP SuccessFactors.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📐</text></svg>">
+<style>
+  :root {
+    --paper: #EEF1F4;
+    --paper-raised: #FFFFFF;
+    --rule: #C9D3DC;
+    --rule-strong: #A9B7C6;
+    --ink: #101B2D;
+    --ink-soft: #45556B;
+    --blue-deep: #1D3A5C;
+    --blue-mid: #3F6690;
+    --amber: #B8681F;
+    --amber-soft: #DDA463;
+    --verified: #2F6B4E;
+    --verified-soft: #E3EEE7;
+
+    --font-display: 'Iowan Old Style', 'Sitka Text', Georgia, 'Times New Roman', serif;
+    --font-body: 'Avenir Next', 'Century Gothic', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', 'IBM Plex Mono', Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0D1520;
+      --paper-raised: #141F2C;
+      --rule: #263749;
+      --rule-strong: #37516A;
+      --ink: #E7ECF2;
+      --ink-soft: #A9B7C6;
+      --blue-deep: #9FC2E8;
+      --blue-mid: #7BAAD6;
+      --amber: #E0A257;
+      --amber-soft: #B8752F;
+      --verified: #7FC49B;
+      --verified-soft: #1B2E24;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #0D1520;
+    --paper-raised: #141F2C;
+    --rule: #263749;
+    --rule-strong: #37516A;
+    --ink: #E7ECF2;
+    --ink-soft: #A9B7C6;
+    --blue-deep: #9FC2E8;
+    --blue-mid: #7BAAD6;
+    --amber: #E0A257;
+    --amber-soft: #B8752F;
+    --verified: #7FC49B;
+    --verified-soft: #1B2E24;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { color-scheme: light dark; }
+
+  body {
+    margin: 0;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        color-mix(in srgb, var(--rule) 45%, transparent) 0px,
+        color-mix(in srgb, var(--rule) 45%, transparent) 1px,
+        transparent 1px,
+        transparent 88px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--rule) 45%, transparent) 0px,
+        color-mix(in srgb, var(--rule) 45%, transparent) 1px,
+        transparent 1px,
+        transparent 88px
+      ),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--blue-mid); }
+  a:focus-visible, button:focus-visible, .card:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
+  }
+
+  /* ---------- NAV ---------- */
+  nav.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--rule);
+  }
+  nav.topbar .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    max-width: 1040px;
+  }
+  .brandmark {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .brandmark span { color: var(--amber); }
+  .navlinks {
+    display: flex;
+    gap: 1.6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.85rem;
+  }
+  .navlinks a { color: var(--ink-soft); text-decoration: none; }
+  .navlinks a:hover { color: var(--amber); }
+  .navlinks { display: none; }
+  @media (min-width: 720px) { .navlinks { display: flex; } }
+
+  /* ---------- FRAME / corner-mark motif ---------- */
+  .frame {
+    position: relative;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper-raised);
+  }
+  .frame::before, .frame::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--amber);
+    border-style: solid;
+    border-width: 0;
+    pointer-events: none;
+  }
+  .frame::before { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+  .frame::after { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+  /* ---------- HERO ---------- */
+  header.hero { padding: clamp(3.5rem, 9vw, 6rem) 0 clamp(2.5rem, 6vw, 4rem); }
+  .hero-frame { padding: clamp(2rem, 5vw, 3.25rem); }
+  .hero-frame h1 {
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    color: var(--blue-deep);
+    margin-top: 0.5rem;
+    line-height: 1.05;
+  }
+  .hero-role {
+    font-size: clamp(1.05rem, 2vw, 1.3rem);
+    color: var(--ink-soft);
+    margin-top: 0.9rem;
+    max-width: 44ch;
+  }
+  .hero-role strong { color: var(--ink); font-weight: 600; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1px;
+    margin-top: 2.5rem;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .stat {
+    background: var(--paper-raised);
+    padding: 1.1rem 1.25rem;
+  }
+  .stat .num {
+    font-family: var(--font-mono);
+    font-size: 1.9rem;
+    color: var(--blue-deep);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .label {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-top: 0.2rem;
+  }
+
+  /* ---------- SECTION scaffolding ---------- */
+  section { padding: clamp(2.75rem, 6vw, 4.5rem) 0; }
+  section + section { border-top: 1px solid var(--rule); }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    margin-bottom: 2rem;
+  }
+  .section-head .tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--amber);
+    border: 1px solid color-mix(in srgb, var(--amber) 55%, transparent);
+    padding: 0.15rem 0.5rem;
+  }
+  .section-head h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); color: var(--ink); }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ---------- Program charter card ---------- */
+  .charter {
+    padding: clamp(1.75rem, 4vw, 2.5rem);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.75rem 2.5rem;
+  }
+  .charter dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .charter dd {
+    margin: 0.35rem 0 0;
+    font-size: 1.05rem;
+  }
+  .charter .full { grid-column: 1 / -1; }
+
+  /* ---------- Certifications ---------- */
+  .cert-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .stamp {
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .stamp:hover { transform: translateY(-3px); }
+  .stamp .ring {
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 1rem;
+    border: 2px dashed var(--verified);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--verified);
+  }
+  .stamp h3 { font-size: 1.05rem; color: var(--ink); font-family: var(--font-body); font-weight: 600; }
+  .stamp .issuer { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.3rem; }
+  .stamp .full-name { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.6rem; font-style: italic; }
+
+  /* ---------- Expertise workstreams ---------- */
+  .workstream-group { margin-bottom: 2.25rem; }
+  .workstream-group:last-child { margin-bottom: 0; }
+  .workstream-group h3 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--blue-deep);
+    margin-bottom: 0.9rem;
+  }
+  .lane-list { display: flex; flex-direction: column; gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+  .lane {
+    background: var(--paper-raised);
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    align-items: center;
+  }
+  .lane .code {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--amber);
+    padding: 0.9rem 0.5rem;
+    text-align: center;
+    border-right: 1px solid var(--rule);
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .lane .desc { padding: 0.9rem 1.1rem; font-size: 0.95rem; }
+  .lane .desc b { font-weight: 600; }
+  .lane .desc span { color: var(--ink-soft); }
+
+  /* ---------- Portfolio ---------- */
+  .portfolio-list { display: flex; flex-direction: column; gap: 1.25rem; }
+  .proj {
+    padding: 1.5rem 1.75rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    transition: border-color 0.25s ease;
+  }
+  .proj:hover { border-color: var(--amber-soft); }
+  .proj h3 { font-family: var(--font-body); font-weight: 600; font-size: 1.15rem; color: var(--ink); }
+  .proj p { margin: 0; color: var(--ink-soft); max-width: 62ch; }
+  .proj .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.3rem; }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--rule-strong);
+    color: var(--ink-soft);
+  }
+
+  /* ---------- Footprint ---------- */
+  .footprint-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+  .country {
+    font-size: 0.95rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid var(--rule-strong);
+    background: var(--paper-raised);
+  }
+  .country.named { border-color: var(--verified); color: var(--verified); font-weight: 600; }
+  .country.more { color: var(--ink-soft); border-style: dashed; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: clamp(2.5rem, 6vw, 4rem) 0 3rem;
+  }
+  .contact-frame {
+    padding: clamp(2rem, 5vw, 2.75rem);
+    text-align: center;
+  }
+  .contact-frame h2 { font-size: clamp(1.6rem, 3.5vw, 2.1rem); color: var(--blue-deep); }
+  .contact-frame p { color: var(--ink-soft); margin-top: 0.6rem; }
+  .mail-link {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--amber);
+    padding-bottom: 2px;
+  }
+  .mail-link:hover { color: var(--amber); }
+  .foot-note {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-top: 2.5rem;
+    font-family: var(--font-mono);
+  }
+</style>
 </head>
 <body>
-    <p>Hola Mundo</p>
+
+<nav class="topbar">
+  <div class="wrap">
+    <a class="brandmark" href="#top">B<span>·</span>SOLANO</a>
+    <ul class="navlinks">
+      <li><a href="#programa">Programa</a></li>
+      <li><a href="#certificaciones">Certificaciones</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#portafolio">Portafolio</a></li>
+      <li><a href="#huella">Huella LATAM</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="frame hero-frame">
+      <p class="eyebrow">Program Management · SAP HCM &amp; SuccessFactors</p>
+      <h1>Banny Solano</h1>
+      <p class="hero-role">
+        <strong>Program Manager en BDO</strong>, liderando el programa de proyectos
+        de Recursos Humanos de <strong>Alicorp</strong>. Combino gobierno de
+        programas con conocimiento funcional profundo de SAP HCM y SuccessFactors
+        para llevar iniciativas de RRHH de la hoja de ruta a producción.
+      </p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="num">03</div>
+          <div class="label">Certificaciones · PMP / PSM / PSPO</div>
+        </div>
+        <div class="stat">
+          <div class="num">17</div>
+          <div class="label">Países en el despliegue de SSFF LMS</div>
+        </div>
+        <div class="stat">
+          <div class="num">02</div>
+          <div class="label">Metodologías · Ágil y Waterfall</div>
+        </div>
+        <div class="stat">
+          <div class="num">04</div>
+          <div class="label">Módulos SAP HCM · PA / PY / PT / OM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="programa">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">01</span>
+      <h2>Programa actual</h2>
+    </div>
+    <dl class="charter frame reveal">
+      <div>
+        <dt>Consultora</dt>
+        <dd>BDO</dd>
+      </div>
+      <div>
+        <dt>Cliente</dt>
+        <dd>Alicorp</dd>
+      </div>
+      <div>
+        <dt>Rol</dt>
+        <dd>Program Manager</dd>
+      </div>
+      <div>
+        <dt>Metodologías</dt>
+        <dd>Ágil (Scrum) y Waterfall</dd>
+      </div>
+      <div class="full">
+        <dt>Alcance</dt>
+        <dd>
+          Gestión del programa de proyectos de Recursos Humanos, coordinando
+          múltiples iniciativas sobre SAP HCM y SAP SuccessFactors, con
+          workstreams que combinan entregas ágiles y planificación en cascada
+          según el perfil de cada proyecto.
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section id="certificaciones">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">02</span>
+      <h2>Certificaciones</h2>
+    </div>
+    <div class="cert-row">
+      <div class="stamp frame reveal">
+        <div class="ring">PMP</div>
+        <h3>Project Management Professional</h3>
+        <p class="issuer">PMI</p>
+        <p class="full-name">Gestión de proyectos y programas</p>
+      </div>
+      <div class="stamp frame reveal">
+        <div class="ring">PSM</div>
+        <h3>Professional Scrum Master</h3>
+        <p class="issuer">Scrum.org</p>
+        <p class="full-name">Facilitación de equipos ágiles</p>
+      </div>
+      <div class="stamp frame reveal">
+        <div class="ring">PSPO</div>
+        <h3>Professional Scrum Product Owner</h3>
+        <p class="issuer">Scrum.org</p>
+        <p class="full-name">Priorización de valor de producto</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="expertise">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">03</span>
+      <h2>Expertise técnico</h2>
+    </div>
+
+    <div class="reveal">
+      <div class="workstream-group">
+        <h3>SAP HCM · S/4HANA</h3>
+        <div class="lane-list">
+          <div class="lane">
+            <div class="code">PA</div>
+            <div class="desc"><b>Administración de Personal</b> <span>— gestión de datos maestros de empleados</span></div>
+          </div>
+          <div class="lane">
+            <div class="code">PY</div>
+            <div class="desc"><b>Nómina (Payroll)</b> <span>— procesos de cálculo y liquidación</span></div>
+          </div>
+          <div class="lane">
+            <div class="code">PT</div>
+            <div class="desc"><b>Gestión de Tiempos</b> <span>— control de asistencia y turnos</span></div>
+          </div>
+          <div class="lane">
+            <div class="code">OM</div>
+            <div class="desc"><b>Gestión Organizacional</b> <span>— estructura y jerarquías de la compañía</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="workstream-group">
+        <h3>SAP SuccessFactors (SSFF)</h3>
+        <div class="lane-list">
+          <div class="lane">
+            <div class="code">SF</div>
+            <div class="desc"><b>Plataforma SuccessFactors</b> <span>— talento y experiencia del colaborador</span></div>
+          </div>
+          <div class="lane">
+            <div class="code">LMS</div>
+            <div class="desc"><b>Learning Management System</b> <span>— aprendizaje y desarrollo multi-país</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portafolio">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">04</span>
+      <h2>Programas ejecutados</h2>
+    </div>
+    <div class="portfolio-list">
+      <article class="proj frame reveal">
+        <h3>Onboarding 2.0</h3>
+        <p>Implementación del programa de onboarding digital, rediseñando la experiencia de incorporación de nuevos colaboradores.</p>
+        <div class="chips"><span class="chip">Onboarding</span><span class="chip">Employee Experience</span></div>
+      </article>
+      <article class="proj frame reveal">
+        <h3>Mejoras SAP HCM S/4HANA</h3>
+        <p>Optimización funcional sobre los módulos de Administración de Personal, Nómina, Gestión de Tiempos y Gestión Organizacional.</p>
+        <div class="chips"><span class="chip">PA</span><span class="chip">PY</span><span class="chip">PT</span><span class="chip">OM</span></div>
+      </article>
+      <article class="proj frame reveal">
+        <h3>Implementación SAP SuccessFactors LMS</h3>
+        <p>Despliegue del módulo de aprendizaje (LMS) en 17 países de la operación, incluyendo Perú, Brasil, México y Argentina.</p>
+        <div class="chips"><span class="chip">SSFF</span><span class="chip">LMS</span><span class="chip">Multi-país</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="huella">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">05</span>
+      <h2>Huella LATAM — despliegue SSFF LMS</h2>
+    </div>
+    <div class="footprint-wrap reveal">
+      <span class="country named">Perú</span>
+      <span class="country named">Brasil</span>
+      <span class="country named">México</span>
+      <span class="country named">Argentina</span>
+      <span class="country more">+13 países adicionales</span>
+    </div>
+  </div>
+</section>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="contact-frame frame reveal">
+      <h2>¿Conversamos sobre tu próximo programa?</h2>
+      <p>Program Manager en BDO · Programa de RRHH en Alicorp</p>
+      <a class="mail-link" href="mailto:solban4@gmail.com">solban4@gmail.com</a>
+    </div>
+    <p class="foot-note">Banny Solano — Program Manager</p>
+  </div>
+</footer>
+
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in-view'); });
+  }
+</script>
+
 </body>
 </html>
