@@ -140,7 +140,7 @@
   }
   .brandmark span { color: var(--amber); }
   .navlinks {
-    display: flex;
+    display: none;
     gap: 1.6rem;
     list-style: none;
     margin: 0;
@@ -149,8 +149,58 @@
   }
   .navlinks a { color: var(--ink-soft); text-decoration: none; }
   .navlinks a:hover { color: var(--amber); }
-  .navlinks { display: none; }
-  @media (min-width: 720px) { .navlinks { display: flex; } }
+
+  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    background: none;
+    border: 1px solid var(--rule-strong);
+    cursor: pointer;
+  }
+  .nav-toggle span {
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--ink);
+  }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-toggle span { transition: transform 0.2s ease, opacity 0.2s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .nav-toggle span { transition: none; }
+  }
+
+  @media (min-width: 720px) {
+    .navlinks { display: flex; }
+    .nav-toggle { display: none; }
+  }
+
+  @media (max-width: 719.98px) {
+    .navlinks.open {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: var(--paper-raised);
+      border-bottom: 1px solid var(--rule);
+    }
+    .navlinks.open li { border-top: 1px solid var(--rule); }
+    .navlinks.open li:first-child { border-top: none; }
+    .navlinks.open a {
+      display: block;
+      padding: 0.9rem clamp(1.25rem, 4vw, 3rem);
+    }
+  }
 
   /* ---------- FRAME / corner-mark motif ---------- */
   .frame {
@@ -410,7 +460,10 @@
 <nav class="topbar">
   <div class="wrap">
     <a class="brandmark" href="#top">B<span>·</span>SOLANO</a>
-    <ul class="navlinks">
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="navlinks" id="navLinks">
       <li><a href="#programa">Programa</a></li>
       <li><a href="#certificaciones">Certificaciones</a></li>
       <li><a href="#expertise">Expertise</a></li>
@@ -627,6 +680,19 @@
 </footer>
 
 <script>
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function () {
+    var isOpen = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  navLinks.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
